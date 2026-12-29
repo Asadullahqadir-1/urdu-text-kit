@@ -17,3 +17,9 @@ def test_spaces():
     assert clean.spaces("\ufeffسلام  \u200fدنیا ") == "سلام دنیا"
     assert clean.spaces("سـلام") == "سلام"
     assert clean.spaces("a \t b\nc") == "a b\nc"
+
+
+def test_digits():
+    assert clean.latin_digits("۱۴ اگست ١٩٤٧") == "14 اگست 1947"
+    assert clean.urdu_digits("سال 2026") == "سال ۲۰۲۶"
+    assert float(clean.latin_digits("۳٫۵")) == 3.5

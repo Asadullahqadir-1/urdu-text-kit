@@ -24,3 +24,15 @@ HIDDEN = re.compile("[\u200b\u200d-\u200f\u202a-\u202e\u2060-\u2069\ufeff\u0640]
 def spaces(text):
     """Drops what nobody can see, and makes every gap one space. The half space \u200c becomes a space."""
     return re.sub(r"[^\S\n]+", " ", HIDDEN.sub("", text).replace("\u200c", " ")).strip()
+
+
+TO_LATIN = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫٬", "01234567890123456789.,")
+TO_URDU = str.maketrans("0123456789٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹" * 2)
+
+
+def latin_digits(text):
+    return text.translate(TO_LATIN)
+
+
+def urdu_digits(text):
+    return text.translate(TO_URDU)
