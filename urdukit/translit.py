@@ -1,5 +1,8 @@
 """Between Urdu letters and Roman letters. Urdu does not write short vowels, so this is a good guess, not a rule."""
-from .clean import letters, marks
+import re
+
+from .clean import latin_digits, letters, marks
+from .common import TO_ROMAN
 
 ROMAN = {
     "ا": "a", "آ": "aa", "ب": "b", "پ": "p", "ت": "t", "ٹ": "t", "ث": "s", "ج": "j", "چ": "ch", "ح": "h", "خ": "kh", "د": "d",
@@ -23,3 +26,9 @@ def spell(word):
             new = "a" + new
         out += new
     return out
+
+
+def to_roman(text):
+    text = latin_digits(marks(letters(text)))
+    text = re.sub("[\u0620-\u06d3\u06fa-\u06ff]+", lambda m: TO_ROMAN.get(m.group()) or spell(m.group()), text)
+    return text.translate(str.maketrans("،؛؟۔", ",;?."))
