@@ -12,3 +12,23 @@ def test_say():
     assert say(2550000) == "پچیس لاکھ پچاس ہزار"
     assert say(10 ** 7) == "ایک کروڑ"
     assert say(-5) == "منفی پانچ"
+
+
+import random  # noqa: E402
+
+import pytest  # noqa: E402
+
+from urdukit.numbers import read  # noqa: E402
+
+
+def test_there_and_back():
+    r = random.Random(5)
+    for n in [*range(-20, 1200), *(r.randrange(10 ** r.randrange(4, 13)) for _ in range(2000))]:
+        assert read(say(n)) == n
+
+
+def test_not_a_number():
+    assert read("سو") == 100
+    for text in ("کتاب", "", "دو تین"):
+        with pytest.raises(ValueError):
+            read(text)
