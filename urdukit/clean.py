@@ -8,3 +8,11 @@ LETTERS = str.maketrans({"ي": "ی", "ى": "ی", "ك": "ک", "ه": "ہ", "ة": "
 
 def letters(text):
     return unicodedata.normalize("NFC", text).translate(LETTERS)
+
+
+MARKS = re.compile("[\u0610-\u061a\u064b-\u0652\u0656-\u065f\u0670\u06d6-\u06ed]")
+
+
+def marks(text):
+    """اُردُو -> اردو. The madda of آ stays, because it is part of the letter."""
+    return MARKS.sub("", unicodedata.normalize("NFC", text))

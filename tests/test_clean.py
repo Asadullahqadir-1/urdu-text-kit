@@ -5,3 +5,9 @@ def test_arabic_letters():
     assert clean.letters("كتاب") == "کتاب"
     assert clean.letters("پاكستاني") == "پاکستانی"
     assert clean.letters("آ") == clean.letters("ا\u0653") == "آ"
+
+
+def test_marks():
+    assert clean.marks("اُردُو") == "اردو"
+    assert clean.marks("آم") == "آم"
+    assert clean.marks("مدرّس") == "مدرس"
