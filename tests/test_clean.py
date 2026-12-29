@@ -11,3 +11,9 @@ def test_marks():
     assert clean.marks("اُردُو") == "اردو"
     assert clean.marks("آم") == "آم"
     assert clean.marks("مدرّس") == "مدرس"
+
+
+def test_spaces():
+    assert clean.spaces("\ufeffسلام  \u200fدنیا ") == "سلام دنیا"
+    assert clean.spaces("سـلام") == "سلام"
+    assert clean.spaces("a \t b\nc") == "a b\nc"

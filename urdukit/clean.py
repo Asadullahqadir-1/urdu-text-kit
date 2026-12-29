@@ -16,3 +16,11 @@ MARKS = re.compile("[\u0610-\u061a\u064b-\u0652\u0656-\u065f\u0670\u06d6-\u06ed]
 def marks(text):
     """اُردُو -> اردو. The madda of آ stays, because it is part of the letter."""
     return MARKS.sub("", unicodedata.normalize("NFC", text))
+
+
+HIDDEN = re.compile("[\u200b\u200d-\u200f\u202a-\u202e\u2060-\u2069\ufeff\u0640]")
+
+
+def spaces(text):
+    """Drops what nobody can see, and makes every gap one space. The half space \u200c becomes a space."""
+    return re.sub(r"[^\S\n]+", " ", HIDDEN.sub("", text).replace("\u200c", " ")).strip()
