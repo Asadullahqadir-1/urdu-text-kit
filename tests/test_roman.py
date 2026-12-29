@@ -21,3 +21,14 @@ def test_steps():
     assert steps("lahore", "lahroe") == 1
     assert steps("kitab", "kitaab") == 1
     assert steps("", "abc") == 3
+
+
+from urdukit.roman import closest  # noqa: E402
+
+
+def test_closest():
+    cities = ["Karachi", "Lahore", "Islamabad", "Peshawar", "Quetta", "Multan"]
+    assert closest("krachi", cities) == "Karachi"
+    assert closest("pishawer", cities) == "Peshawar"
+    assert closest("islambad", cities) == "Islamabad"
+    assert closest("london", cities) is None

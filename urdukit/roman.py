@@ -27,3 +27,14 @@ def steps(a, b):
             new.append(best)
         before, row = row, new
     return row[-1]
+
+
+def closest(word, known):
+    """The known word that was probably meant, or None."""
+    w, best = word.lower(), None
+    for k in known:
+        low = k.lower()
+        score = steps(w, low) - (1.5 if key(w) == key(low) else 0)
+        if best is None or score < best[0]:
+            best = (score, k)
+    return best[1] if best and best[0] <= max(1, len(w) // 4) else None
