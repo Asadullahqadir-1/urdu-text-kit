@@ -23,3 +23,8 @@ def test_digits():
     assert clean.latin_digits("۱۴ اگست ١٩٤٧") == "14 اگست 1947"
     assert clean.urdu_digits("سال 2026") == "سال ۲۰۲۶"
     assert float(clean.latin_digits("۳٫۵")) == 3.5
+
+
+def test_clean_makes_different_typing_equal():
+    ways = ["میری كتاب ۵", "مِیری  کتاب 5", "\u200fميري کتـاب ٥"]
+    assert {clean.clean(w) for w in ways} == {"میری کتاب 5"}

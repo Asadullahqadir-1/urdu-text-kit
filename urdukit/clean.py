@@ -36,3 +36,8 @@ def latin_digits(text):
 
 def urdu_digits(text):
     return text.translate(TO_URDU)
+
+
+def clean(text):
+    """For comparing and searching: one way to write each word."""
+    return latin_digits(spaces(marks(letters(text))))
