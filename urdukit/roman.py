@@ -13,3 +13,17 @@ def key(word):
     for pattern, new in SAME:
         w = re.sub(pattern, new, w)
     return w
+
+
+def steps(a, b):
+    """How many letters must be added, dropped, changed or swapped to get from a to b."""
+    before, row = None, list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        new = [i]
+        for j, y in enumerate(b, 1):
+            best = min(row[j] + 1, new[j - 1] + 1, row[j - 1] + (x != y))
+            if i > 1 and j > 1 and x == b[j - 2] and a[i - 2] == y:
+                best = min(best, before[j - 2] + 1)
+            new.append(best)
+        before, row = row, new
+    return row[-1]
